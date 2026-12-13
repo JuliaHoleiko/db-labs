@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  memcached:
+    image: memcached:latest
+    ports:
+      - "11212:11211"
+
+  postgres_db:
+    build:
+      context: .
+      dockerfile: pg-Dockerfile
+    command: postgres -c pgmemcache.default_servers=memcached
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: root
+    ports:
+      - "8432:5432"
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+      - ./postgres/schema.sql:/docker-entrypoint-initdb.d/1.sql
+      - ./postgres/data.sql:/docker-entrypoint-initdb.d/2.sql
+      - ./postgres/scripts:/pg
+    depends_on:
+      - memcached
+
+  python_app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    environment:
+      DB_HOST: postgres_db
+      DB_PORT: 5432
+      DB_NAME: bookstore
+      DB_USER: bookstore_app
+      DB_PASS: app_pass
+    volumes:
+      - ./app:/app
+    depends_on:
+      - postgres_db
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres_db
+    depends_on:
+      - postgres_db
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: nginx-Dockerfile
+    ports:
+      - "8088:80"
+      - "8089:8089"
+    volumes:
+      - ./nginx/logs:/var/log/nginx
+      - ./app/static:/app/static
+    depends_on:
+      - postgres_db
+      - python_app

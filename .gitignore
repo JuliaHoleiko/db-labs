@@ -1,0 +1,20 @@
+# Дані PostgreSQL (створюються контейнером при першому запуску)
+postgres/data/
+
+# Логи Nginx
+nginx/logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Локальні налаштування та секрети
+.env
+
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/

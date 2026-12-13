@@ -1,0 +1,25 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+header { background: #1e293b; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { margin: 0; font-size: 20px; }
+nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-weight: 500; }
+nav a:hover { color: #fff; }
+.container { max-width: 1150px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+h2 { margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; color: #0f172a; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; margin-bottom: 24px; }
+th, td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; font-size: 14px; }
+th { background: #f8fafc; font-weight: 600; color: #334155; }
+tr:hover { background: #f8fafc; }
+.alert-ok { background: #dcfce7; color: #166534; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #86efac; }
+.alert-err { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; border: 1px solid #fca5a5; }
+form.card { background: #f8fafc; padding: 16px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 24px; }
+.form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.form-group { display: flex; flex-direction: column; min-width: 180px; flex: 1; }
+label { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #475569; }
+input, select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; }
+button, .btn { background: #2563eb; color: #fff; border: none; padding: 9px 16px; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { background: #1d4ed8; }
+.btn-danger { background: #dc2626; padding: 6px 10px; font-size: 13px; }
+.btn-danger:hover { background: #b91c1c; }
+.btn-secondary { background: #64748b; padding: 6px 10px; font-size: 13px; }
+.btn-secondary:hover { background: #475569; }
+.badge { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
